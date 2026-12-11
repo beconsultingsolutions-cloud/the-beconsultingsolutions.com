@@ -133,11 +133,11 @@
         <a id="newtab" href="/contact" target="_blank" rel="noopener noreferrer" hidden>Open in new tab ↗</a>
       </div>
       <!--
-        TO GO LIVE: paste the Google Calendar booking-page link into data-booking-url below,
-        e.g. data-booking-url="https://calendar.app.google/XXXXXXXX"
-        Nothing else needs to change.
+        data-booking-url: Google's EMBED address (calendar.google.com/calendar/appointments/schedules/ID).
+          The short calendar.app.google link can't be embedded (Google blocks framing on its redirect target).
+        data-share-url: the short link, used for "Open in new tab".
       -->
-      <div class="frame" id="booking" data-booking-url="">
+      <div class="frame" id="booking" data-booking-url="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0fccJ37o7Me2nHkppoU_tZrgiUOYVEP8PQj7_JmGU_vlpHD-PRe3MBWEd3T6GqaCojg7HGR51G" data-share-url="https://calendar.app.google/npvJu7FmyBYahWHp8">
         <div class="placeholder">
           <img src="/assets/logos/becs-monogram.png" alt="">
           <h2>Calendar opening soon</h2>
@@ -165,10 +165,10 @@
   var box = document.getElementById('booking');
   var url = (box.getAttribute('data-booking-url') || '').trim();
   // Only Google Calendar booking pages may be embedded (matches the site CSP frame-src).
-  var ok = /^https:\/\/(calendar\.app\.google|calendar\.google\.com)\//.test(url);
+  var ok = /^https:\/\/calendar\.google\.com\/calendar\/appointments\//.test(url);
   if (!ok) return;
   var embed = url;
-  if (/^https:\/\/calendar\.google\.com\//.test(url) && url.indexOf('gv=true') === -1) {
+  if (url.indexOf('gv=true') === -1) {
     embed += (url.indexOf('?') === -1 ? '?' : '&') + 'gv=true';
   }
   var f = document.createElement('iframe');
@@ -179,7 +179,8 @@
   box.innerHTML = '';
   box.appendChild(f);
   var a = document.getElementById('newtab');
-  a.href = url;
+  var share = (box.getAttribute('data-share-url') || '').trim();
+  a.href = /^https:\/\/calendar\.app\.google\//.test(share) ? share : url;
   a.hidden = false;
 })();
 </script>
