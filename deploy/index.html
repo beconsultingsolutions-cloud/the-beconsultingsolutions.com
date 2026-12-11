@@ -1244,6 +1244,10 @@
                   <li style="display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0.5rem; font-size: 0.9375rem;"><span style="font-family: var(--font-display); font-size: 1.5rem; line-height: 1; color: var(--brand-purple);">{{ n.n }}</span><span>{{ n.t }}</span></li>
                 </sc-for>
               </ol>
+              <div style="margin-top: 0.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); display: grid; gap: 0.75rem;">
+                <p class="becs-label" style="margin: 0;">Book your free 30-minute Clarity Call</p>
+                <a href="https://calendar.app.google/UWvTzr164cFWDHUa9" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; justify-self: start; background: var(--brand-purple); color: #fff; text-decoration: none; font-family: var(--font-mono-label); font-size: 0.8125rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.75rem 1.5rem; border-radius: var(--radius-md); min-height: 40px;">Pick a time that works</a>
+              </div>
               <div><x-import component-from-global-scope="BECSDesignSystem_24a107.Button" variant="outline" on-click="{{ resetForm }}" hint-size="170px,36px">Send another message</x-import></div>
             </div>
           </sc-if>
@@ -1270,6 +1274,7 @@
             <p style="margin: 1.25rem 0 0; max-width: 34rem; color: #fff; font-size: 1.0625rem; text-wrap: pretty;">Start with a short intake, then book your free Clarity Call. We'll talk through where you are and recommend the right starting point, even if that's not us.</p>
             <div style="margin-top: 2rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem;">
               <x-import component-from-global-scope="BECSDesignSystem_24a107.Button" variant="secondary" size="lg" on-click="{{ goStart }}" hint-size="230px,40px">Start your free intake</x-import>
+              <a href="https://calendar.app.google/UWvTzr164cFWDHUa9" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; background: transparent; color: #fff; text-decoration: none; font-family: var(--font-mono-label); font-size: 0.8125rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.75rem 1.5rem; border: 1px solid rgba(255, 255, 255, 0.5); border-radius: var(--radius-md); min-height: 40px;">Book a Clarity Call</a>
               <a href="tel:+19796378453" style="color: #fff; font-family: var(--font-mono-label); font-size: 0.8125rem; letter-spacing: 0.12em;">979.637.8453</a>
             </div>
             <p class="eyebrow-wide" style="margin: 2.5rem 0 0; color: var(--brand-lavender); font-size: 0.75rem;"><span style="color: var(--brand-lavender);">Plan</span> · <span style="color: var(--brand-lime);">Evolve</span> · <span style="color: #fff;">Succeed</span></p>
