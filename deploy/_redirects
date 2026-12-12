@@ -15,3 +15,7 @@ https://www.thebeconsultingsolution.com/* https://thebeconsultingsolution.com/:s
 /mode-finder / 200
 /contact / 200
 /start / 200
+/api/intake /.netlify/functions/intake 200
+/intake/segments.json /intake/segments.json 200
+/intake /intake/index.html 200
+/intake/* /intake/index.html 200

@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "segments": {
+    "trades": {
+      "label": "Trades & home services",
+      "hint": "Electrical, plumbing, HVAC, roofing, restoration, cleaning, landscaping, handyman",
+      "aliases": ["trade", "home-services", "contractor"],
+      "offer": "P.E.S. Reality Check",
+      "questions": [
+        { "id": "trade", "q": "What's your trade?", "type": "text", "ph": "e.g. Electrical · residential and light commercial", "max": 120 },
+        { "id": "jobs", "q": "How do jobs come in today?", "type": "choice", "opts": ["Phone and texts", "Referrals", "Website or Google", "Lead services (Angi, Thumbtack)", "A mix"] },
+        { "id": "scheduling", "q": "How do you schedule and dispatch jobs?", "type": "choice", "opts": ["In my head or on paper", "Spreadsheet or calendar", "Job software (Jobber, Housecall Pro, etc.)", "Office staff handles it"] },
+        { "id": "invoicing", "q": "How fast do you usually get paid after a job?", "type": "choice", "opts": ["Same day", "Within a week", "2–4 weeks", "Longer than a month"] }
+      ]
+    },
+    "beauty": {
+      "label": "Beauty, wellness & personal care",
+      "hint": "Salon, barber, spa, esthetics, massage, fitness, yoga, holistic practitioner",
+      "aliases": ["beauty-wellness", "wellness", "salon", "spa", "fitness"],
+      "offer": "P.E.S. Reality Check",
+      "questions": [
+        { "id": "service", "q": "What services do you offer?", "type": "text", "ph": "e.g. Hair color and extensions · mobile", "max": 160 },
+        { "id": "setup", "q": "How do you work?", "type": "choice", "opts": ["Solo, renting a chair or suite", "Solo, my own space", "Mobile or in-home", "Team or staff", "Online or virtual"] },
+        { "id": "booking", "q": "How do clients book?", "type": "choice", "opts": ["DMs and texts", "Booking app (Vagaro, GlossGenius, Square, etc.)", "Phone", "Walk-ins", "A mix"] },
+        { "id": "rebook", "q": "How many clients come back on their own?", "type": "choice", "opts": ["Most of them", "About half", "Less than half", "I don't track it"] }
+      ]
+    },
+    "coach": {
+      "label": "Coach or consultant",
+      "hint": "Life, business, career or health coach · independent consultant · speaker",
+      "aliases": ["coaching", "consultant", "consulting"],
+      "offer": "P.E.S. Reality Check",
+      "questions": [
+        { "id": "niche", "q": "Who do you serve, and with what?", "type": "text", "ph": "e.g. Career coaching for mid-level managers", "max": 160 },
+        { "id": "delivery", "q": "How do you deliver?", "type": "choice", "opts": ["1:1 sessions", "Group program or cohort", "Course or membership", "Speaking or workshops", "A mix"] },
+        { "id": "clients", "q": "Where do new clients come from?", "type": "choice", "opts": ["Referrals and word of mouth", "Social media", "LinkedIn", "Speaking or events", "Not consistent yet"] },
+        { "id": "capacity", "q": "What's maxing you out?", "type": "choice", "opts": ["Admin and scheduling", "Finding clients", "Onboarding and follow-up", "Packaging and pricing my offer", "All of it"] }
+      ]
+    },
+    "creative": {
+      "label": "Creative or product brand",
+      "hint": "Apparel, accessories, makers, artists, beauty products, e-commerce",
+      "aliases": ["product", "apparel", "brand", "ecommerce", "maker"],
+      "offer": "Foundation Builder",
+      "questions": [
+        { "id": "product", "q": "What do you make or sell?", "type": "text", "ph": "e.g. Small-batch streetwear · adult coloring books", "max": 160 },
+        { "id": "channel", "q": "Where do you sell?", "type": "choice", "opts": ["My own website", "Instagram or TikTok", "Etsy, Amazon or marketplaces", "Markets, pop-ups or wholesale", "Not selling yet"] },
+        { "id": "production", "q": "How are products made?", "type": "choice", "opts": ["I make them myself", "Print-on-demand", "Manufacturer or factory", "A mix", "Still figuring it out"] },
+        { "id": "stuck", "q": "Where does it break down?", "type": "choice", "opts": ["Brand and positioning", "Getting sales", "Inventory and fulfillment", "Pricing and margins", "Running it all myself"] }
+      ]
+    },
+    "food": {
+      "label": "Restaurant, café or food business",
+      "hint": "Restaurant, café, bakery, food truck, catering, packaged food",
+      "aliases": ["restaurant", "cafe", "bakery", "catering"],
+      "offer": "P.E.S. Reality Check",
+      "questions": [
+        { "id": "concept", "q": "What's the concept?", "type": "text", "ph": "e.g. Coffee shop with catering · 2 locations", "max": 160 },
+        { "id": "ordering", "q": "How do orders come in?", "type": "choice", "opts": ["In person", "Online ordering", "Delivery apps", "Catering requests", "A mix"] },
+        { "id": "ops", "q": "What's hardest to keep under control?", "type": "choice", "opts": ["Food and labor costs", "Staff scheduling and training", "Inventory and ordering", "Marketing and repeat guests", "Cash flow"] },
+        { "id": "pos", "q": "What point-of-sale do you use?", "type": "choice", "opts": ["Square", "Toast", "Clover", "Other", "None yet"] }
+      ]
+    },
+    "retail": {
+      "label": "Retail shop",
+      "hint": "Boutique, gift shop, specialty store, resale or thrift",
+      "aliases": ["shop", "boutique", "store"],
+      "offer": "P.E.S. Reality Check",
+      "questions": [
+        { "id": "store", "q": "What does your shop sell?", "type": "text", "ph": "e.g. Women's boutique · plus an online store", "max": 160 },
+        { "id": "channels", "q": "Where do sales happen?", "type": "choice", "opts": ["In-store only", "In-store and online", "Mostly online", "Events and pop-ups"] },
+        { "id": "inventory", "q": "How do you track inventory?", "type": "choice", "opts": ["I don't, really", "Spreadsheet", "My POS system", "Inventory software"] },
+        { "id": "traffic", "q": "What's your biggest sales challenge?", "type": "choice", "opts": ["Foot traffic", "Online sales", "Repeat customers", "Margins and pricing", "Staffing"] }
+      ]
+    },
+    "professional": {
+      "label": "Professional services",
+      "hint": "Accounting, insurance, real estate, legal, marketing agency, IT, staffing",
+      "aliases": ["business", "services", "agency", "pro"],
+      "offer": "P.E.S. Reality Check",
+      "questions": [
+        { "id": "practice", "q": "What does your firm do, and for whom?", "type": "text", "ph": "e.g. Insurance agency · small business clients", "max": 160 },
+        { "id": "pipeline", "q": "How do you track leads and clients?", "type": "choice", "opts": ["Email and memory", "Spreadsheet", "A CRM we use well", "A CRM we barely use"] },
+        { "id": "delivery", "q": "Where does client work get stuck?", "type": "choice", "opts": ["Onboarding", "Handoffs between people", "Follow-up and communication", "Billing and collections", "Reporting"] },
+        { "id": "growth", "q": "What's the growth goal?", "type": "choice", "opts": ["More clients", "Bigger clients", "Same clients, less chaos", "Prepare to hire or delegate", "Prepare to sell"] }
+      ]
+    },
+    "nonprofit": {
+      "label": "Nonprofit or community organization",
+      "hint": "Nonprofit, ministry, community space, social enterprise",
+      "aliases": ["community", "ministry", "social-enterprise"],
+      "offer": "Free discovery call",
+      "questions": [
+        { "id": "mission", "q": "What's the mission?", "type": "text", "ph": "e.g. Thrift and community shop funding local nonprofits", "max": 200 },
+        { "id": "status", "q": "Where are you in the process?", "type": "choice", "opts": ["Idea stage", "Forming (501(c)(3) in progress)", "Operating", "Growing or expanding"] },
+        { "id": "need", "q": "What do you need most?", "type": "choice", "opts": ["Business plan", "Funding and sponsors", "Volunteer and staff systems", "Brand and outreach", "Operations"] }
+      ]
+    },
+    "career": {
+      "label": "Job seeker or career change",
+      "hint": "You're an individual looking for your next role, not a business",
+      "aliases": ["career-command-center", "job-seeker", "individual"],
+      "offer": "Career Command Center",
+      "noBusiness": true,
+      "questions": [
+        { "id": "target", "q": "What role are you going after?", "type": "text", "ph": "e.g. Director of Operations · Chicago or remote", "max": 160 },
+        { "id": "level", "q": "Your current level", "type": "choice", "opts": ["Entry or individual contributor", "Manager", "Senior manager or director", "Executive"] },
+        { "id": "search", "q": "Where's your search right now?", "type": "choice", "opts": ["Just starting", "Applying, few callbacks", "Interviewing, no offers", "Changing careers entirely"] }
+      ]
+    },
+    "other": {
+      "label": "Something else",
+      "hint": "Tell us about it below",
+      "aliases": [],
+      "offer": "Free discovery call",
+      "questions": [
+        { "id": "about", "q": "What kind of business or project is it?", "type": "text", "ph": "A sentence is plenty", "max": 200 }
+      ]
+    }
+  },
+  "core": {
+    "stage": { "q": "Where's the business today?", "opts": ["Not launched yet", "Under 1 year", "1–3 years", "3–10 years", "10+ years"] },
+    "team": { "q": "How many people work in it, including you?", "opts": ["Just me", "2–5", "6–15", "16–50", "50+"] },
+    "headache": { "q": "What's your biggest headache this quarter?", "max": 1200 },
+    "fixed": { "q": "What would \"fixed\" look like in 90 days?", "max": 1200 },
+    "heard": { "q": "How did you hear about BECS?", "opts": ["LinkedIn", "Email from Brandon", "Met at an event", "Referral", "Google or the website", "Flyer or card", "Other"] }
+  }
+}

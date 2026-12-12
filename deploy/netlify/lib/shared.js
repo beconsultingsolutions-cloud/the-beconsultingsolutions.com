@@ -86,7 +86,7 @@ ${s ? `<div style="margin:24px 0 10px;font:600 12px/1 Arial,sans-serif;letter-sp
 export const NEXT = {
   'Free discovery call': {
     kind: 'Consult', owner: ['Reply within 1 business day with 2–3 call times.', 'Log the lead in the pipeline as Discovery.', 'After the call, send the right tier or the Reality Check link.'],
-    client: ['Brandon replies personally within one business day with times for a free 30-minute call.', 'On the call we talk through where you are, where you want to go, and which starting point fits.', 'You leave with a clear next step, whether or not we work together.'] },
+    client: ['Brandon replies personally within one business day with times for a free 45-minute call.', 'On the call we talk through where you are, where you want to go, and which starting point fits.', 'You leave with a clear next step, whether or not we work together.'] },
   'P.E.S. Reality Check': {
     kind: 'Booking', owner: ['Send the scheduling link and the Compliance Snapshot link (thebeconsultingsolution.com/compliance-snapshot).', 'Invoice $497 before the session.', 'Verify the Compliance Snapshot documents; confirm Green / Yellow / Red.', 'Deliver written findings, compliance status and the 90-day priority plan.'],
     client: ['Within one business day you receive a scheduling link for your 90-minute session.', 'Before the session: a link to your Compliance Snapshot (ten quick questions, no documents needed yet) at https://thebeconsultingsolution.com/compliance-snapshot, and the $497 invoice.', 'After the session: written findings, your compliance status, and your 90-day priority plan.'] },
