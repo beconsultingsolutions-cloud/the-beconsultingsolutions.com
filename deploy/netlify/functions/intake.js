@@ -12,6 +12,7 @@ export default async (request, context) => {
   const raw = await request.text();
   if (raw.length > MAX_BODY) return json(413, { ok: false, error: 'too_large' });
   let body; try { body = JSON.parse(raw); } catch { return json(400, { ok: false, error: 'bad_json' }); }
+  if (!body || typeof body !== 'object' || Array.isArray(body)) return json(400, { ok: false, error: 'bad_json' });
   if (body.company_url) return json(200, { ok: true }); // honeypot
 
   const ip = context.ip || request.headers.get('x-nf-client-connection-ip') || 'unknown';
@@ -27,7 +28,8 @@ export default async (request, context) => {
   if (!EMAIL_RE.test(d.email)) return json(422, { ok: false, error: 'email' });
   if (body.consent !== true) return json(422, { ok: false, error: 'consent' });
   if (d.phone && !/^[0-9+().\-\s]{7,30}$/.test(d.phone)) d.phone = '';
-  if (d.website && !/^(https?:\/\/)?[\w.-]+\.[a-z]{2,}([/?#][^\s]*)?$/i.test(d.website)) d.website = '';
+  // A website URL or a social handle (@studio); anything else is dropped. Stored as text only, never fetched.
+  if (d.website && !/^(https?:\/\/)?[\w.-]+\.[a-z]{2,}([/?#][^\s]*)?$/i.test(d.website) && !/^@[\w.]{1,60}$/.test(d.website)) d.website = '';
   if (/(https?:\/\/|www\.)/i.test(d.name + d.business)) return json(200, { ok: true }); // link spam
   d.src = d.src.replace(/[^\w-]/g, '');
 
