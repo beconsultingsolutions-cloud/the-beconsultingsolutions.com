@@ -17,6 +17,8 @@
 #   AGREEMENT_LIVE     false  (set "true" only after legal review)
 #   AGREEMENT_VERSION  draft-0.1
 #   CRM_WEBHOOK_URL    optional
+#   BECS_OS_INTAKE_URL optional: https://becs-intake.be-consulting-solutions.workers.dev/intake (copies /intake leads into BECS OS)
+#   BECS_OS_ORIGIN     optional: origin sent to that Worker; must be in its ALLOWED_ORIGINS (default https://thebeconsultingsolution.com)
 
 # Keep source and config files out of the public site.
 [[redirects]]

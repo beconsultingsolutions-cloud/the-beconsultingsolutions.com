@@ -1105,8 +1105,8 @@
           <div data-reveal="100" class="becs-card" style="padding: 1.75rem; display: grid; gap: 0.875rem; align-content: start;">
             <p class="eyebrow" style="margin: 0; color: var(--brand-purple);">Business owners</p>
             <h2 class="heading-3" style="margin: 0; font-size: 1.625rem;">Business intake</h2>
-            <p style="margin: 0; font-size: 0.9375rem; color: var(--muted-foreground); text-wrap: pretty;">For founders and small businesses: operations, systems, compliance and growth.</p>
-            <p class="becs-label" style="margin: 0;">About 10 minutes</p>
+            <p style="margin: 0; font-size: 0.9375rem; color: var(--muted-foreground); text-wrap: pretty;">Trades, food, retail, coaching, product brands, professional services and more. Pick your industry and the questions fit it.</p>
+            <p class="becs-label" style="margin: 0;">About 5 minutes</p>
             <div style="margin-top: 0.5rem;"><x-import component-from-global-scope="BECSDesignSystem_24a107.Button" size="lg" on-click="{{ goIntakeBiz }}" hint-size="100%,40px">Start business intake</x-import></div>
           </div>
           <div data-reveal="180" class="becs-card" style="padding: 1.75rem; display: grid; gap: 0.875rem; align-content: start;">
@@ -1119,7 +1119,7 @@
         </div>
         <ol data-reveal="240" style="margin: 2.5rem 0 0; padding: 1.5rem 0 0; border-top: 1px solid var(--border); list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1.25rem;">
           <li style="display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 0.75rem;"><span style="font-family: var(--font-display); font-size: 1.75rem; line-height: 1; color: var(--brand-purple);">1</span><span style="font-size: 0.9375rem;">Fill out your intake. Brandon reads every one personally.</span></li>
-          <li style="display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 0.75rem;"><span style="font-family: var(--font-display); font-size: 1.75rem; line-height: 1; color: var(--brand-purple);">2</span><span style="font-size: 0.9375rem;">Book your free 30-minute Clarity Call from the thank-you screen.</span></li>
+          <li style="display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 0.75rem;"><span style="font-family: var(--font-display); font-size: 1.75rem; line-height: 1; color: var(--brand-purple);">2</span><span style="font-size: 0.9375rem;">Book your free 45-minute Clarity Call from the thank-you screen.</span></li>
           <li style="display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 0.75rem;"><span style="font-family: var(--font-display); font-size: 1.75rem; line-height: 1; color: var(--brand-purple);">3</span><span style="font-size: 0.9375rem;">Leave the call with a clear first step, even if that's not us.</span></li>
         </ol>
         <p data-reveal="300" style="margin: 2rem 0 0; font-size: 0.9375rem;">Just have a quick question? <a href="/contact" onClick="{{ goContactLink }}">Send a message</a> or call <a href="tel:+12243067126">224.306.7126</a>.</p>
@@ -1432,7 +1432,7 @@ class Component extends DCLogic {
     career: ['Career Command Center · Run your job search like an operation', 'A ten-module career portal for professionals who keep their day job while landing the next role: strategy, resumes, LinkedIn, employer targets, application tracker, interview prep, outreach and a 30-60-90 roadmap.'],
     agreement: ['Terms, privacy & client agreement', 'Terms & Conditions, Privacy Notice and the Client Services Agreement for The B.E. Consulting Solutions, with secure electronic signature.'],
     finder: ['P.E.S. Mode Finder', 'Four quick questions to find your P.E.S. mode, Plan, Evolve or Succeed, and where it makes sense to start. No email required.'],
-    start: ['Start here · Free intake and Clarity Call', 'Start with a short intake, then book a free 30-minute Clarity Call with Brandon Ellis Bynum. Business owners and beauty & wellness professionals.'],
+    start: ['Start here · Free intake and Clarity Call', 'Start with a short intake, then book a free 45-minute Clarity Call with Brandon Ellis Bynum. Business owners and beauty & wellness professionals.'],
     contact: ['Contact · Book a free discovery call', 'Book a free discovery call with Brandon Ellis Bynum. Serving the US virtually, and in person across Chicago, Milwaukee and Northern Illinois. Call 224.306.7126.']
   };
   applyMeta(page) {
@@ -1581,7 +1581,7 @@ class Component extends DCLogic {
   };
   nextSteps(interest) {
     const M = {
-      'Free discovery call': ['Brandon replies personally within one business day with times for a free 30-minute call.', 'On the call we talk through where you are, where you want to go, and which starting point fits.', 'You leave with a clear next step, whether or not we work together.'],
+      'Free discovery call': ['Brandon replies personally within one business day with times for a free 45-minute call.', 'On the call we talk through where you are, where you want to go, and which starting point fits.', 'You leave with a clear next step, whether or not we work together.'],
       'P.E.S. Reality Check': ['Within one business day you receive a scheduling link for your 90-minute session.', 'Before the session: a link to your Compliance Snapshot (ten quick questions, no documents needed yet) and the $497 invoice.', 'After the session: written findings, your compliance status, and your 90-day priority plan.'],
       'Foundation Builder': ['Brandon replies within one business day to book a discovery call.', 'After the call you receive your Partnership Investment Packet (P.I.P.) with scope and investment.', 'You sign the client agreement online, the deposit is invoiced, and the 4–6 week sprint is scheduled.'],
       'P.E.S. Business Launch': ['Brandon replies within one business day to book a discovery call.', 'After the call you receive your Partnership Investment Packet (P.I.P.) with scope and investment.', 'You sign the client agreement online, the deposit is invoiced, and the 90-day engagement is scheduled.'],
@@ -1749,7 +1749,7 @@ class Component extends DCLogic {
       agreement: { eyebrow:'Legal', title:'Terms, privacy & your agreement.', intro:'Read the documents that cover this site and every engagement, then sign your client agreement online. It takes about two minutes.', img:U('1499951360447-b19be8fe80f5'), alt:'A clean workspace with a laptop and monitor' },
       cases: { eyebrow:'Case studies · P.E.S. in action', title:'Built in the open.', intro:'Real BECS builds, each shown the same way: the opportunity, then Plan, Evolve and Succeed. Pick one to read the full story.', img:U('1521737604893-d14cc237f11d'), alt:'A small team working together on laptops around a table' },
       finder: { eyebrow:'P.E.S. Mode Finder', title:'Find your mode.', intro:'Four quick questions. We\'ll point you to where it makes sense to start. No email required.', img:U('1499951360447-b19be8fe80f5'), alt:'A clean workspace with a laptop and monitor' },
-      start: { eyebrow:'Start here', title:'Your first step.', intro:'Fill out a short intake so Brandon can prepare. When you finish, you can book your free 30-minute Clarity Call right away.', img:U('1454165804606-c3d57bc86b40'), alt:'Two people reviewing handwritten notes beside laptops during a business review' },
+      start: { eyebrow:'Start here', title:'Your first step.', intro:'Fill out a short intake so Brandon can prepare. When you finish, you can book your free 45-minute Clarity Call right away.', img:U('1454165804606-c3d57bc86b40'), alt:'Two people reviewing handwritten notes beside laptops during a business review' },
       contact: { eyebrow:'Contact', title:'Let\'s talk.', intro:'Tell us where you are and where you want to go. Brandon reads every message and replies personally.', img:U('1600880292203-757bb62b4baf'), alt:'A business owner and consultant high-five across a desk after a planning session' }
     };
 
@@ -1807,8 +1807,8 @@ class Component extends DCLogic {
       nav, phases, tiers,
       rotWord: words[this.state.rot % words.length],
       goHome: g('home'), goServices: g('services'), goPes: g('pes'), goFinder: g('finder'), goContact: g('contact'), goStart: g('start'), goContactLink: e => { if (e && e.preventDefault) e.preventDefault(); this.go('contact'); },
-      goIntakeBiz: () => { location.href = 'https://becs-intake.be-consulting-solutions.workers.dev/business/'; },
-      goIntakeBeauty: () => { location.href = 'https://becs-intake.be-consulting-solutions.workers.dev/beauty-wellness/'; },
+      goIntakeBiz: () => { location.href = '/intake'; },
+      goIntakeBeauty: () => { location.href = '/intake/beauty'; },
       goContactRc: () => this.contactWith('P.E.S. Reality Check'),
       goAddons: () => { this.go('services'); },
       addonGroups, addonFilters,
