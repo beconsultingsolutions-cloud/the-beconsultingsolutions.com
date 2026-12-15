@@ -137,14 +137,14 @@ main .wrap{margin-top:-48px;padding-bottom:56px;display:grid;gap:24px}
 .card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:28px;box-shadow:0 10px 30px rgba(45,42,95,.08)}
 h2{font-family:var(--font-display);font-weight:400;text-transform:uppercase;font-size:1.9rem;line-height:1.1;margin:0 0 16px;color:var(--brand-purple)}
 h3{font-size:1.05rem;margin:0 0 6px;color:var(--brand-navy)}
-.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}.grid3 p{margin:0}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px}.grid3 p{margin:0}
 .places{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}.places li{background:var(--brand-cream);border-radius:8px;padding:6px 12px;font-size:.9rem}
 .pes{display:flex;gap:8px;flex-wrap:wrap}.pes span{font-family:var(--font-display);font-size:1.1rem;background:var(--brand-cream);color:var(--brand-purple);border-radius:8px;padding:6px 12px}
 details{border-top:1px solid var(--border);padding:14px 0}details:first-of-type{border-top:0}
 summary{cursor:pointer;font-weight:600}details p{margin:10px 0 0}
 .cta{background:var(--brand-navy);color:#fff}.cta h2{color:var(--brand-lime)}
 .others{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none}
-.area-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;padding:0;margin:0;list-style:none}
+.area-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px;padding:0;margin:0;list-style:none}
 .area-list a{display:block;text-decoration:none;color:inherit;height:100%}.area-list p{margin:6px 0 0}
 footer{background:var(--brand-navy);color:rgba(255,255,255,.85);font-size:.875rem;padding:28px 0}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}footer a{color:var(--brand-lime);text-decoration:none}
@@ -244,7 +244,7 @@ def area_page(a):
 """
     out = ROOT / "areas" / a["slug"] / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(head(a["title"], a["desc"], path, schema) + body + FOOT)
+    out.write_text(encoding="utf-8", data=head(a["title"], a["desc"], path, schema) + body + FOOT)
 
 def hub():
     path = "/areas/"
@@ -268,7 +268,7 @@ def hub():
 <main id="main"><div class="wrap"><ul class="area-list">{cards}</ul></div></main>
 """
     (ROOT / "areas").mkdir(exist_ok=True)
-    (ROOT / "areas" / "index.html").write_text(head(title, desc, path, schema) + body + FOOT)
+    (ROOT / "areas" / "index.html").write_text(encoding="utf-8", data=head(title, desc, path, schema) + body + FOOT)
 
 for a in AREAS:
     area_page(a)
