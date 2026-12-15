@@ -18,6 +18,7 @@
 #   AGREEMENT_VERSION  draft-0.1
 #   CRM_WEBHOOK_URL    optional
 #   BECS_OS_INTAKE_URL optional: https://becs-intake.be-consulting-solutions.workers.dev/intake (copies /intake leads into BECS OS)
+#   BECS_OS_FORWARD_SECRET optional, secret: same value as the becs-intake Worker's INTAKE_FORWARD_SECRET (per-visitor rate limit; required once the Worker has it)
 #   BECS_OS_ORIGIN     optional: origin sent to that Worker; must be in its ALLOWED_ORIGINS (default https://thebeconsultingsolution.com)
 
 # Keep source and config files out of the public site.
