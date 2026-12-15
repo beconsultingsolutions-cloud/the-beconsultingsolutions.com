@@ -76,7 +76,11 @@ export default async (request, context) => {
   // Off until BECS_OS_INTAKE_URL is set AND the Worker's ALLOWED_ORIGINS includes BECS_OS_ORIGIN.
   if (env('BECS_OS_INTAKE_URL')) {
     const os = await fetch(env('BECS_OS_INTAKE_URL'), {
-      method: 'POST', headers: { 'Content-Type': 'application/json', Origin: env('BECS_OS_ORIGIN') || 'https://thebeconsultingsolution.com' },
+      method: 'POST', headers: {
+        'Content-Type': 'application/json', Origin: env('BECS_OS_ORIGIN') || 'https://thebeconsultingsolution.com',
+        // With the shared secret, the Worker rate-limits per visitor instead of per Netlify server IP.
+        ...(env('BECS_OS_FORWARD_SECRET') ? { 'X-Forward-Secret': env('BECS_OS_FORWARD_SECRET'), 'X-Visitor-IP': ip } : {})
+      },
       body: JSON.stringify({ form: `intake-${segKey}`, business_name: d.business || d.name, contact_name: d.name, email: d.email, phone: d.phone,
         source_url: `https://thebeconsultingsolution.com/intake${d.src ? '?src=' + d.src : ''}`,
         answers: { segment: seg.label, offer, website: d.website, town: d.town, ...core, ...Object.fromEntries(seg.questions.map(q => [q.id, pick(q, a[q.id])])) } }),
