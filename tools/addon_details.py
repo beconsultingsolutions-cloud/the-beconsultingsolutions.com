@@ -45,7 +45,7 @@ details = {k: {'inc': v[0], 'stage': v[1], 'ready': v[2]} for k, v in D.items()}
 once("GROUP_NOTES = {", "ADDON_DETAILS = " + json.dumps(details, ensure_ascii=False, indent=1).replace('\n', '\n    ') + ";\n  GROUP_NOTES = {")
 
 # 2. State: which card is open (tap/click/keyboard) and which was just closed while hovered
-once("addonFilter: 'all', picked: [],", "addonFilter: 'all', openAddon: null, openBy: null, noHover: null, picked: [],")
+once("addonFilter: 'all', picked: [],", "addonFilter: 'all', openAddon: null, openBy: null, noHover: null, hoverIn: null, picked: [],")
 
 # 3. Card data
 once("""        return { name: a.name, d: a.d,""", """        const det = this.ADDON_DETAILS[a.name] || { inc: [], stage: '', ready: '' };
@@ -56,10 +56,21 @@ once("""        return { name: a.name, d: a.d,""", """        const det = this.A
           expanded: open ? 'true' : 'false', detailsLabel: open ? 'Close' : 'Details', footTab: open ? '-1' : '0', footHidden: open ? 'true' : 'false',
           detailsAria: (open ? 'Close details for ' : 'Show details for ') + a.name,
           panelId: 'addon-' + a.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
-          toggleDetails: () => this.setState(s => s.openAddon === a.name ? { openAddon: null, openBy: null, noHover: a.name } : { openAddon: a.name, openBy: 'click', noHover: null }),
+          // Close suppresses hover only if the pointer is on this card right now (until it leaves).
+          toggleDetails: () => this.setState(s => s.openAddon === a.name ? { openAddon: null, openBy: null, noHover: s.hoverIn === a.name ? a.name : null } : { openAddon: a.name, openBy: 'click', noHover: null }),
           // Mouse hover drives the same open state as the button, so aria-expanded always matches what is shown.
-          enterCard: () => { const st = this.state; if (window.matchMedia && window.matchMedia('(hover: hover)').matches && st.noHover !== a.name && st.openAddon !== a.name) this.setState({ openAddon: a.name, openBy: 'hover' }); },
-          leaveCard: () => { const st = this.state; const ch = {}; if (st.noHover === a.name) ch.noHover = null; if (st.openAddon === a.name && st.openBy === 'hover') { ch.openAddon = null; ch.openBy = null; } if (Object.keys(ch).length) this.setState(ch); },""")
+          // Hover never replaces a panel someone opened on purpose (click, tap or keyboard).
+          enterCard: () => { const st = this.state; const ch = { hoverIn: a.name };
+            if (window.matchMedia && window.matchMedia('(hover: hover)').matches && st.noHover !== a.name && st.openAddon !== a.name && (st.openAddon === null || st.openBy === 'hover')) { ch.openAddon = a.name; ch.openBy = 'hover'; }
+            this.setState(ch); },
+          // Leaving closes a hover-opened panel, unless focus is inside the panel itself (then blurCard closes it when focus leaves).
+          leaveCard: (e) => { const st = this.state; const ch = { hoverIn: null }; if (st.noHover === a.name) ch.noHover = null;
+            const panel = e && e.currentTarget && e.currentTarget.querySelector && e.currentTarget.querySelector('.addon-more'); const focusInside = panel && panel.contains(document.activeElement);
+            if (st.openAddon === a.name && st.openBy === 'hover' && !focusInside) { ch.openAddon = null; ch.openBy = null; }
+            this.setState(ch); },
+          blurCard: (e) => { const st = this.state; const panel = e && e.currentTarget && e.currentTarget.querySelector && e.currentTarget.querySelector('.addon-more'); const next = e && e.relatedTarget;
+            if (panel && next && panel.contains(next)) return;
+            if (st.openAddon === a.name && st.openBy === 'hover' && st.hoverIn !== a.name) this.setState({ openAddon: null, openBy: null }); },""")
 
 # 4. Styles. The panel shows only for is-open; hover (mouse devices) and the Details button both set that state,
 #    so aria-expanded always matches what is shown. Close beats hover until the pointer leaves the card.
@@ -99,7 +110,7 @@ once("""                    <p style="margin: 0; font-size: 0.875rem; color: var
 once("""<button type="button" onClick="{{ a.toggle }}" style="all: unset; cursor: pointer; font-size: 0.8125rem; font-weight: 500; padding: 0.4rem 0.75rem; border-radius: var(--radius-md); border: 1px solid var(--brand-purple); background: {{ a.btnBg }}; color: {{ a.btnColor }}; transition""",
      """<button type="button" class="addon-btn" tabindex="{{ a.footTab }}" onClick="{{ a.toggle }}" style="all: unset; cursor: pointer; font-size: 0.8125rem; font-weight: 500; padding: 0.4rem 0.75rem; border-radius: var(--radius-md); border: 1px solid var(--brand-purple); background: {{ a.btnBg }}; color: {{ a.btnColor }}; transition""")
 once("""<article class="becs-card" style="padding: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; border: 1px solid {{ a.cardBorder }};""",
-     """<article class="becs-card addon-card {{ a.openClass }}" onMouseEnter="{{ a.enterCard }}" onMouseLeave="{{ a.leaveCard }}" style="padding: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; border: 1px solid {{ a.cardBorder }};""")
+     """<article class="becs-card addon-card {{ a.openClass }}" onMouseEnter="{{ a.enterCard }}" onMouseLeave="{{ a.leaveCard }}" onBlur="{{ a.blurCard }}" style="padding: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; border: 1px solid {{ a.cardBorder }};""")
 
 # 6. Honest-claims note
 once("""Prices are starting points. Monthly items are billed alongside a SUCCEED partnership.</p>""",
