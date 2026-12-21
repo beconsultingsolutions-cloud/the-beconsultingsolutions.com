@@ -45,7 +45,7 @@ details = {k: {'inc': v[0], 'stage': v[1], 'ready': v[2]} for k, v in D.items()}
 once("GROUP_NOTES = {", "ADDON_DETAILS = " + json.dumps(details, ensure_ascii=False, indent=1).replace('\n', '\n    ') + ";\n  GROUP_NOTES = {")
 
 # 2. State: which card is open (tap/click/keyboard) and which was just closed while hovered
-once("addonFilter: 'all', picked: [],", "addonFilter: 'all', openAddon: null, noHover: null, picked: [],")
+once("addonFilter: 'all', picked: [],", "addonFilter: 'all', openAddon: null, openBy: null, noHover: null, picked: [],")
 
 # 3. Card data
 once("""        return { name: a.name, d: a.d,""", """        const det = this.ADDON_DETAILS[a.name] || { inc: [], stage: '', ready: '' };
@@ -56,17 +56,18 @@ once("""        return { name: a.name, d: a.d,""", """        const det = this.A
           expanded: open ? 'true' : 'false', detailsLabel: open ? 'Close' : 'Details', footTab: open ? '-1' : '0', footHidden: open ? 'true' : 'false',
           detailsAria: (open ? 'Close details for ' : 'Show details for ') + a.name,
           panelId: 'addon-' + a.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
-          toggleDetails: () => this.setState(s => s.openAddon === a.name ? { openAddon: null, noHover: a.name } : { openAddon: a.name, noHover: null }),
-          leaveCard: () => { if (this.state.noHover === a.name) this.setState({ noHover: null }); },""")
+          toggleDetails: () => this.setState(s => s.openAddon === a.name ? { openAddon: null, openBy: null, noHover: a.name } : { openAddon: a.name, openBy: 'click', noHover: null }),
+          // Mouse hover drives the same open state as the button, so aria-expanded always matches what is shown.
+          enterCard: () => { const st = this.state; if (window.matchMedia && window.matchMedia('(hover: hover)').matches && st.noHover !== a.name && st.openAddon !== a.name) this.setState({ openAddon: a.name, openBy: 'hover' }); },
+          leaveCard: () => { const st = this.state; const ch = {}; if (st.noHover === a.name) ch.noHover = null; if (st.openAddon === a.name && st.openBy === 'hover') { ch.openAddon = null; ch.openBy = null; } if (Object.keys(ch).length) this.setState(ch); },""")
 
-# 4. Styles. Open = is-open (button) everywhere, or hover on mouse devices. Keyboard users use the Details button,
+# 4. Styles. The panel shows only for is-open; hover (mouse devices) and the Details button both set that state,
 #    so aria-expanded always matches what is shown. Close beats hover until the pointer leaves the card.
 once("""    @media (prefers-reduced-motion: reduce)""", """    .addon-card { position: relative; }
     .addon-card.is-open { z-index: 5; }
     .addon-more { position: absolute; top: -1px; left: -1px; right: -1px; min-height: calc(100% + 2px); box-sizing: border-box; z-index: 1; display: flex; flex-direction: column; padding: 3.25rem 1.25rem 1.25rem; background: var(--card); border: 1px solid var(--brand-purple); border-radius: inherit; box-shadow: var(--shadow-lift); opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
     .addon-top { position: relative; z-index: 2; }
     .addon-card.is-open .addon-more { opacity: 1; visibility: visible; }
-    @media (hover: hover) { .addon-card:not(.no-hover):hover { z-index: 5; } .addon-card:not(.no-hover):hover .addon-more { opacity: 1; visibility: visible; } }
     .addon-btn:focus-visible { outline: 2px solid var(--brand-purple) !important; outline-offset: 2px !important; }
     @media (prefers-reduced-motion: reduce)""")
 
@@ -98,7 +99,7 @@ once("""                    <p style="margin: 0; font-size: 0.875rem; color: var
 once("""<button type="button" onClick="{{ a.toggle }}" style="all: unset; cursor: pointer; font-size: 0.8125rem; font-weight: 500; padding: 0.4rem 0.75rem; border-radius: var(--radius-md); border: 1px solid var(--brand-purple); background: {{ a.btnBg }}; color: {{ a.btnColor }}; transition""",
      """<button type="button" class="addon-btn" tabindex="{{ a.footTab }}" onClick="{{ a.toggle }}" style="all: unset; cursor: pointer; font-size: 0.8125rem; font-weight: 500; padding: 0.4rem 0.75rem; border-radius: var(--radius-md); border: 1px solid var(--brand-purple); background: {{ a.btnBg }}; color: {{ a.btnColor }}; transition""")
 once("""<article class="becs-card" style="padding: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; border: 1px solid {{ a.cardBorder }};""",
-     """<article class="becs-card addon-card {{ a.openClass }}" onMouseLeave="{{ a.leaveCard }}" style="padding: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; border: 1px solid {{ a.cardBorder }};""")
+     """<article class="becs-card addon-card {{ a.openClass }}" onMouseEnter="{{ a.enterCard }}" onMouseLeave="{{ a.leaveCard }}" style="padding: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; border: 1px solid {{ a.cardBorder }};""")
 
 # 6. Honest-claims note
 once("""Prices are starting points. Monthly items are billed alongside a SUCCEED partnership.</p>""",
