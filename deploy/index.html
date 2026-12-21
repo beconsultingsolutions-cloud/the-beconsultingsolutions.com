@@ -41,6 +41,12 @@
     body { margin: 0; background: var(--background); }
     a { color: var(--brand-purple); }
     a:hover { color: var(--brand-navy); }
+    .addon-card { position: relative; }
+    .addon-card:hover, .addon-card.is-open, .addon-card:has(:focus-visible) { z-index: 5; }
+    .addon-more { position: absolute; top: -1px; left: -1px; right: -1px; min-height: calc(100% + 2px); box-sizing: border-box; z-index: 1; display: flex; flex-direction: column; padding: 3.25rem 1.25rem 1.25rem; background: var(--card); border: 1px solid var(--brand-purple); border-radius: inherit; box-shadow: var(--shadow-lift); opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
+    .addon-top { position: relative; z-index: 2; }
+    .addon-card.is-open .addon-more, .addon-card:has(:focus-visible) .addon-more { opacity: 1; visibility: visible; }
+    @media (hover: hover) { .addon-card:hover .addon-more { opacity: 1; visibility: visible; } }
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
   </style>
 </helmet>
@@ -350,11 +356,28 @@
               <p style="margin: 0.25rem 0 0; font-size: 0.9375rem; color: var(--muted-foreground);">{{ grp.note }}</p>
               <div style="margin-top: 1rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr)); gap: 0.75rem;">
                 <sc-for list="{{ grp.items }}" as="a" hint-placeholder-count="3">
-                  <article class="becs-card" style="padding: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; border: 1px solid {{ a.cardBorder }}; transition: box-shadow .25s, border-color .25s;" style-hover="box-shadow: var(--shadow-lift);">
-                    <span class="becs-pill {{ a.badgeClass }}" style="align-self: flex-start;">{{ a.badge }}</span>
+                  <article class="becs-card addon-card {{ a.openClass }}" style="padding: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; border: 1px solid {{ a.cardBorder }}; transition: box-shadow .25s, border-color .25s;" style-hover="box-shadow: var(--shadow-lift);">
+                    <div class="addon-top" style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
+                      <span class="becs-pill {{ a.badgeClass }}">{{ a.badge }}</span>
+                      <button type="button" onClick="{{ a.toggleDetails }}" aria-expanded="{{ a.expanded }}" aria-label="{{ a.detailsAria }}" style="all: unset; cursor: pointer; font-size: 0.75rem; font-weight: 500; color: var(--brand-purple); border-bottom: 1px solid currentColor;">{{ a.detailsLabel }}</button>
+                    </div>
                     <h4 style="margin: 0.25rem 0 0; font-size: 1.0625rem; font-weight: 600; color: var(--brand-purple);">{{ a.name }}</h4>
                     <p style="margin: 0; font-size: 0.875rem; color: var(--muted-foreground); flex: 1; text-wrap: pretty;">{{ a.d }}</p>
-                    <div style="margin-top: 0.5rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem;">
+                    <div class="addon-more" role="note" aria-label="{{ a.name }} details">
+                      <p class="eyebrow" style="margin: 0; font-size: 0.6875rem; color: var(--brand-purple);">What you get</p>
+                      <ul style="margin: 0.375rem 0 0; padding-left: 1.1rem; font-size: 0.8125rem; line-height: 1.45;">
+                        <sc-for list="{{ a.inc }}" as="x" hint-placeholder-count="3"><li>{{ x.t }}</li></sc-for>
+                      </ul>
+                      <p class="eyebrow" style="margin: 0.75rem 0 0; font-size: 0.6875rem; color: var(--brand-purple);">Best fit</p>
+                      <p style="margin: 0.25rem 0 0; font-size: 0.8125rem;">{{ a.stage }}</p>
+                      <p class="eyebrow" style="margin: 0.75rem 0 0; font-size: 0.6875rem; color: var(--brand-purple);">Ready when</p>
+                      <p style="margin: 0.25rem 0 0; font-size: 0.8125rem;">{{ a.ready }}</p>
+                      <div style="margin-top: auto; padding-top: 1rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem;">
+                        <p style="margin: 0; font-family: var(--font-display); font-size: 1.5rem; line-height: 1; color: var(--brand-purple);">{{ a.priceTxt }} <span style="font-family: var(--font-body); font-size: 0.8125rem; color: var(--muted-foreground);">{{ a.unit }}</span></p>
+                        <button type="button" onClick="{{ a.toggle }}" style="all: unset; cursor: pointer; font-size: 0.8125rem; font-weight: 500; padding: 0.4rem 0.75rem; border-radius: var(--radius-md); border: 1px solid var(--brand-purple); background: {{ a.btnBg }}; color: {{ a.btnColor }};">{{ a.btnLabel }}</button>
+                      </div>
+                    </div>
+                    <div class="addon-foot" style="margin-top: 0.5rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem;">
                       <p style="margin: 0; font-family: var(--font-display); font-size: 1.75rem; line-height: 1; color: var(--brand-purple);">{{ a.priceTxt }} <span style="font-family: var(--font-body); font-size: 0.8125rem; color: var(--muted-foreground);">{{ a.unit }}</span></p>
                       <button type="button" onClick="{{ a.toggle }}" style="all: unset; cursor: pointer; font-size: 0.8125rem; font-weight: 500; padding: 0.4rem 0.75rem; border-radius: var(--radius-md); border: 1px solid var(--brand-purple); background: {{ a.btnBg }}; color: {{ a.btnColor }}; transition: background .2s, color .2s;">{{ a.btnLabel }}</button>
                     </div>
@@ -376,7 +399,7 @@
             </div>
           </div>
         </sc-if>
-        <p style="margin: 2rem 0 0; padding: 1rem 1.25rem; border: 1px dashed var(--border); border-radius: var(--radius-md); font-size: 0.875rem; color: var(--muted-foreground); max-width: 42rem;">Prices are starting points. Monthly items are billed alongside a SUCCEED partnership.</p>
+        <p style="margin: 2rem 0 0; padding: 1rem 1.25rem; border: 1px dashed var(--border); border-radius: var(--radius-md); font-size: 0.875rem; color: var(--muted-foreground); max-width: 42rem;">Prices are starting points. Monthly items are billed alongside a SUCCEED partnership. "Best fit" is a guide to when each add-on tends to help most, not a promise of results.</p>
         <p style="margin: 0.75rem 0 0; font-size: 0.875rem; max-width: 42rem;">Setup and build items require Green or Yellow <a href="/compliance-standard" onClick="{{ goCompLink }}" style="color: var(--brand-purple); text-decoration: underline; text-underline-offset: 2px;">compliance status</a>.</p>
       </section>
     </sc-if>
@@ -1318,7 +1341,7 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;startPage&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;home&quot;,&quot;services&quot;,&quot;compliance&quot;,&quot;snapshot&quot;,&quot;pes&quot;,&quot;reality&quot;,&quot;cases&quot;,&quot;about&quot;,&quot;career&quot;,&quot;agreement&quot;,&quot;finder&quot;,&quot;contact&quot;],&quot;default&quot;:&quot;home&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;formEndpoint&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contact form&quot;},&quot;agreementLive&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Agreement&quot;},&quot;signEndpoint&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Agreement&quot;},&quot;urlRouting&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Hosting&quot;}}">
 class Component extends DCLogic {
-  state = { agTab: 'termsServices', snapFrom: '', agStatus: 'idle', agErr: '', agRef: '', agEmailed: true, sig: { name: '', email: '', business: '', engagement: 'Not sure yet', typed: '', c0: false, c1: false, c2: false }, ccMod: 'dashboard', ccStatus: [0, 1, 2, 0], ccDone: ['0-0', '0-1'], ccFaq: -1, page: null, answers: [], rot: 0, addonFilter: 'all', picked: [], errs: {}, status: 'idle',
+  state = { agTab: 'termsServices', snapFrom: '', agStatus: 'idle', agErr: '', agRef: '', agEmailed: true, sig: { name: '', email: '', business: '', engagement: 'Not sure yet', typed: '', c0: false, c1: false, c2: false }, ccMod: 'dashboard', ccStatus: [0, 1, 2, 0], ccDone: ['0-0', '0-1'], ccFaq: -1, page: null, answers: [], rot: 0, addonFilter: 'all', openAddon: null, picked: [], errs: {}, status: 'idle',
     form: { interest: 'Free discovery call', name: '', email: '', phone: '', business: '', meeting: 'Either', method: 'Email', message: '', website: '', consent: false, c_legal: '', c_state: '', c_entity: '', c_ein: '', c_bank: '', c_sell: '', c_license: '', c_insurance: '', c_pages: '', c_products: '', c_tax: '', c_tm: '' } };
 
   ADDONS = [
@@ -1351,6 +1374,268 @@ class Component extends DCLogic {
     {g:'Sessions and projects', step:'PROJECT', tag:'Project', name:'Brand Identity & Positioning', price:4500, from:true, d:'Who you serve, what you stand for, and how you look, built as one system.'},
     {g:'Sessions and projects', step:'PROJECT', tag:'Project', name:'Go-To-Market Launch Strategy', price:5500, from:true, d:'The plan, channels, and timeline to take a new offer to market.'}
   ];
+  ADDON_DETAILS = {
+     "One-Liner": {
+      "inc": [
+       "Short discovery questionnaire",
+       "Three drafted options, one refined to final",
+       "Short and long versions for your bio, site and pitches"
+      ],
+      "stage": "Pre-launch to year 2",
+      "ready": "You can name who you serve and the problem you solve."
+     },
+     "Messaging Playbook": {
+      "inc": [
+       "Core message and positioning statement",
+       "Key messages with proof points",
+       "Objection responses and talking points",
+       "A shareable PDF for your team"
+      ],
+      "stage": "Year 1 to 3+",
+      "ready": "You have real client conversations to draw from."
+     },
+     "Brand Persona Kit": {
+      "inc": [
+       "Two to three ideal-client profiles",
+       "Goals, objections and buying triggers for each",
+       "Where each one looks for help like yours"
+      ],
+      "stage": "Pre-launch to year 2",
+      "ready": "You have a few past or target clients in mind."
+     },
+     "Visual Brand Kit": {
+      "inc": [
+       "Logo suite: primary, secondary and icon",
+       "Color palette with print and web codes",
+       "Type system",
+       "Files ready for print and web"
+      ],
+      "stage": "Pre-launch to year 1, or a rebrand",
+      "ready": "Your business name and one-liner are settled."
+     },
+     "Visual Kit Design": {
+      "inc": [
+       "Branded templates for posts, slides and documents",
+       "Editable in Canva",
+       "A short how-to for using them"
+      ],
+      "stage": "Year 1 to 3",
+      "ready": "You already have a logo, colors and fonts."
+     },
+     "Social Cover Sets": {
+      "inc": [
+       "Profile and cover graphics for each platform you use",
+       "Sized to each platform's specs",
+       "Editable source files"
+      ],
+      "stage": "Any stage",
+      "ready": "Your logo and brand colors are in place."
+     },
+     "Style Guide PDF": {
+      "inc": [
+       "Logo, color and type rules",
+       "Do's and don'ts with examples",
+       "One PDF to share with designers and staff"
+      ],
+      "stage": "Year 1 to 3+, as more people touch your brand",
+      "ready": "Your visual brand is final."
+     },
+     "Signature Offer Buildout": {
+      "inc": [
+       "Offer name and promise",
+       "What's included, scope and delivery steps",
+       "Pricing and package options",
+       "A one-page offer summary"
+      ],
+      "stage": "Pre-launch to year 2",
+      "ready": "You've delivered the work informally, or have a clear concept."
+     },
+     "Funnel Mapping": {
+      "inc": [
+       "A visual map from first click to paid client",
+       "Gaps and drop-off points marked",
+       "A prioritized fix list"
+      ],
+      "stage": "Year 1 to 3",
+      "ready": "Some traffic or leads are already coming in."
+     },
+     "Sales Page Copy": {
+      "inc": [
+       "Long-form copy from problem to purchase",
+       "Headline options and calls to action",
+       "FAQ and objection section"
+      ],
+      "stage": "Year 1+",
+      "ready": "Your offer and price are set."
+     },
+     "Product Page Copy": {
+      "inc": [
+       "Descriptions written around buyer questions",
+       "Benefit-led bullets and specs",
+       "Search-friendly product titles"
+      ],
+      "stage": "Launch to year 3",
+      "ready": "Products, prices and photos are ready."
+     },
+     "Email Series": {
+      "inc": [
+       "A welcome or launch series, written",
+       "Subject lines for each email",
+       "Loaded and scheduled in your email platform"
+      ],
+      "stage": "Launch to year 2",
+      "ready": "You have an email platform and a sign-up form or list."
+     },
+     "Curriculum Buildout": {
+      "inc": [
+       "Program structured into modules and lessons",
+       "A learning outcome for each module",
+       "A delivery outline"
+      ],
+      "stage": "Year 1+, once you have taught it live",
+      "ready": "You've taught or coached the topic at least once."
+     },
+     "System Setup": {
+      "inc": [
+       "Core tools configured: CRM, email, payments, files",
+       "Tools connected so work flows between them",
+       "A short walkthrough of how it runs"
+      ],
+      "stage": "Year 1 to 3",
+      "ready": "You know your tools, or want help choosing them."
+     },
+     "Booking System Setup": {
+      "inc": [
+       "An online scheduling page",
+       "Reminders and intake questions",
+       "Payment or deposit at booking",
+       "Synced to your calendar"
+      ],
+      "stage": "Any stage with appointments",
+      "ready": "Your services and session lengths are set."
+     },
+     "Intake Workflow": {
+      "inc": [
+       "Intake forms built for your clients",
+       "Automations that qualify and route new leads",
+       "Confirmation emails"
+      ],
+      "stage": "Year 1+, once inquiries come in regularly",
+      "ready": "Sorting inquiries already takes you time."
+     },
+     "Delegation Templates": {
+      "inc": [
+       "SOPs for your repeat tasks",
+       "Handoff checklists",
+       "A simple task tracker"
+      ],
+      "stage": "1 to 3+ years, ready to hand off work",
+      "ready": "You're doing the same tasks every week."
+     },
+     "VA Onboarding Kit": {
+      "inc": [
+       "Access and tools list",
+       "SOPs for their first tasks",
+       "A first-week plan with check-ins"
+      ],
+      "stage": "1 to 3+ years, bringing on help",
+      "ready": "You're hiring, or just hired, an assistant."
+     },
+     "Speaker One-Sheet": {
+      "inc": [
+       "One-page profile: bio, topics and audiences",
+       "Headshot and contact details",
+       "Print and digital versions"
+      ],
+      "stage": "Year 2+",
+      "ready": "You have one to three topics you can speak on."
+     },
+     "Press Kit": {
+      "inc": [
+       "Short and long bio",
+       "Story angles and fast facts",
+       "Headshot and logo pack",
+       "A press-ready PDF"
+      ],
+      "stage": "Year 2+, with news to share",
+      "ready": "You have a launch, milestone or story worth covering."
+     },
+     "Media Pitch Guide": {
+      "inc": [
+       "Story angles matched to outlets",
+       "Pitch email templates",
+       "A follow-up plan"
+      ],
+      "stage": "Year 2+",
+      "ready": "Your messaging is clear."
+     },
+     "Ad Briefs": {
+      "inc": [
+       "A monthly brief: angle, copy, visuals and audience",
+       "Variations to test",
+       "Adjustments based on last month"
+      ],
+      "stage": "Year 1+, running or ready to run ads",
+      "ready": "You have an ad budget and an offer that already sells."
+     },
+     "Email Sequences": {
+      "inc": [
+       "A new sequence each month",
+       "Written around your current offers",
+       "Loaded in your email platform"
+      ],
+      "stage": "Year 1+, with a growing list",
+      "ready": "You have an active list and offers to promote."
+     },
+     "Social Media Templates": {
+      "inc": [
+       "Fresh templates each month",
+       "Posts, stories and carousels",
+       "Editable in Canva"
+      ],
+      "stage": "Year 1+, posting regularly",
+      "ready": "Your brand kit is in place."
+     },
+     "Strategy & Operations Session": {
+      "inc": [
+       "A short questionnaire before we meet",
+       "A focused working session on one problem",
+       "A written action plan afterwards"
+      ],
+      "stage": "Any stage",
+      "ready": "You can name the one problem you want solved."
+     },
+     "B.E. Accelerator Program": {
+      "inc": [
+       "Kickoff and a 90-day plan",
+       "Regular working sessions",
+       "Builds and templates for your priority",
+       "An end-of-program review"
+      ],
+      "stage": "1 to 3+ years, with one clear growth priority",
+      "ready": "You can set aside time each week to act on the plan."
+     },
+     "Brand Identity & Positioning": {
+      "inc": [
+       "Audience and competitor research",
+       "Positioning and messaging",
+       "Full visual identity",
+       "Brand guide"
+      ],
+      "stage": "Pre-launch, or a rebrand at any stage",
+      "ready": "You're ready to commit to a direction."
+     },
+     "Go-To-Market Launch Strategy": {
+      "inc": [
+       "Market and audience plan",
+       "Channel and pricing plan",
+       "Launch timeline and asset list",
+       "Launch metrics to track"
+      ],
+      "stage": "Pre-launch, or launching a new offer",
+      "ready": "Your offer is built, or close to it."
+     }
+    };
   GROUP_NOTES = {
     'Message':'Get clear on what you say before you say it everywhere.',
     'Visual':'Assets that make every touchpoint look like the same brand.',
@@ -1780,7 +2065,13 @@ class Component extends DCLogic {
       const items = this.ADDONS.filter(a => a.g === gName);
       return { name: gName, note: this.GROUP_NOTES[gName], step: items[0].step, items: items.map(a => {
         const on = picked.includes(a.name);
+        const det = this.ADDON_DETAILS[a.name] || { inc: [], stage: '', ready: '' };
+        const open = this.state.openAddon === a.name;
         return { name: a.name, d: a.d,
+          inc: det.inc.map(t => ({ t })), stage: det.stage, ready: det.ready,
+          openClass: open ? 'is-open' : '', expanded: open ? 'true' : 'false', detailsLabel: open ? 'Close' : 'Details',
+          detailsAria: (open ? 'Close details for ' : 'Show details for ') + a.name,
+          toggleDetails: () => this.setState(s => ({ openAddon: s.openAddon === a.name ? null : a.name })),
           priceTxt: (a.from ? 'From ' : '') + '$' + a.price.toLocaleString('en-US'), unit: a.monthly ? '/ month' : '',
           badge: a.step === 'EVOLVE' ? 'Evolve · one-time' : a.step === 'SUCCEED' ? 'Succeed · monthly' : a.tag,
           badgeClass: a.step === 'EVOLVE' ? 'becs-tone-complete' : a.step === 'SUCCEED' ? 'becs-tone-in_progress' : 'becs-tone-not_started',
