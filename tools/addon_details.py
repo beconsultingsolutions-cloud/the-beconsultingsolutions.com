@@ -59,9 +59,10 @@ once("""        return { name: a.name, d: a.d,""", """        const det = this.A
           // Close suppresses hover only if the pointer is on this card right now (until it leaves).
           toggleDetails: () => this.setState(s => s.openAddon === a.name ? { openAddon: null, openBy: null, noHover: s.hoverIn === a.name ? a.name : null } : { openAddon: a.name, openBy: 'click', noHover: null }),
           // Mouse hover drives the same open state as the button, so aria-expanded always matches what is shown.
-          // Hover never replaces a panel someone opened on purpose (click, tap or keyboard).
+          // Hover never replaces a panel someone opened on purpose (click, tap or keyboard), or one that has keyboard focus inside it.
           enterCard: () => { const st = this.state; const ch = { hoverIn: a.name };
-            if (window.matchMedia && window.matchMedia('(hover: hover)').matches && st.noHover !== a.name && st.openAddon !== a.name && (st.openAddon === null || st.openBy === 'hover')) { ch.openAddon = a.name; ch.openBy = 'hover'; }
+            if (window.matchMedia && window.matchMedia('(hover: hover)').matches && st.noHover !== a.name && st.openAddon !== a.name && (st.openAddon === null || st.openBy === 'hover')
+                && !(document.activeElement && document.activeElement.closest && document.activeElement.closest('.addon-more'))) { ch.openAddon = a.name; ch.openBy = 'hover'; }
             this.setState(ch); },
           // Leaving closes a hover-opened panel, unless focus is inside the panel itself (then blurCard closes it when focus leaves).
           leaveCard: (e) => { const st = this.state; const ch = { hoverIn: null }; if (st.noHover === a.name) ch.noHover = null;
