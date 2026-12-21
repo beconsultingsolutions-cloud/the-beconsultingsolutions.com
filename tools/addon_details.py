@@ -44,36 +44,42 @@ details = {k: {'inc': v[0], 'stage': v[1], 'ready': v[2]} for k, v in D.items()}
 # 1. Data, next to ADDONS
 once("GROUP_NOTES = {", "ADDON_DETAILS = " + json.dumps(details, ensure_ascii=False, indent=1).replace('\n', '\n    ') + ";\n  GROUP_NOTES = {")
 
-# 2. State: which card is open on tap/click
-once("addonFilter: 'all', picked: [],", "addonFilter: 'all', openAddon: null, picked: [],")
+# 2. State: which card is open (tap/click/keyboard) and which was just closed while hovered
+once("addonFilter: 'all', picked: [],", "addonFilter: 'all', openAddon: null, noHover: null, picked: [],")
 
 # 3. Card data
 once("""        return { name: a.name, d: a.d,""", """        const det = this.ADDON_DETAILS[a.name] || { inc: [], stage: '', ready: '' };
         const open = this.state.openAddon === a.name;
         return { name: a.name, d: a.d,
           inc: det.inc.map(t => ({ t })), stage: det.stage, ready: det.ready,
-          openClass: open ? 'is-open' : '', expanded: open ? 'true' : 'false', detailsLabel: open ? 'Close' : 'Details',
+          openClass: (open ? 'is-open' : '') + (this.state.noHover === a.name ? ' no-hover' : ''),
+          expanded: open ? 'true' : 'false', detailsLabel: open ? 'Close' : 'Details', footTab: open ? '-1' : '0', footHidden: open ? 'true' : 'false',
           detailsAria: (open ? 'Close details for ' : 'Show details for ') + a.name,
-          toggleDetails: () => this.setState(s => ({ openAddon: s.openAddon === a.name ? null : a.name })),""")
+          panelId: 'addon-' + a.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+          toggleDetails: () => this.setState(s => s.openAddon === a.name ? { openAddon: null, noHover: a.name } : { openAddon: a.name, noHover: null }),
+          leaveCard: () => { if (this.state.noHover === a.name) this.setState({ noHover: null }); },""")
 
-# 4. Styles: hover on desktop, keyboard focus, and tap (is-open) everywhere
-once("""    @media (prefers-reduced-motion: reduce)""", """    .addon-card { position: relative; min-height: 15rem; }
-    .addon-more { position: absolute; inset: 0; z-index: 1; padding: 3.25rem 1.25rem 4.25rem; overflow-y: auto; background: var(--card); border-radius: inherit; opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
-    .addon-top, .addon-foot { position: relative; z-index: 2; }
-    .addon-card.is-open .addon-more, .addon-card:has(:focus-visible) .addon-more { opacity: 1; visibility: visible; }
-    @media (hover: hover) { .addon-card:hover .addon-more { opacity: 1; visibility: visible; } }
+# 4. Styles. Open = is-open (button) everywhere, or hover on mouse devices. Keyboard users use the Details button,
+#    so aria-expanded always matches what is shown. Close beats hover until the pointer leaves the card.
+once("""    @media (prefers-reduced-motion: reduce)""", """    .addon-card { position: relative; }
+    .addon-card.is-open { z-index: 5; }
+    .addon-more { position: absolute; top: -1px; left: -1px; right: -1px; min-height: calc(100% + 2px); box-sizing: border-box; z-index: 1; display: flex; flex-direction: column; padding: 3.25rem 1.25rem 1.25rem; background: var(--card); border: 1px solid var(--brand-purple); border-radius: inherit; box-shadow: var(--shadow-lift); opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
+    .addon-top { position: relative; z-index: 2; }
+    .addon-card.is-open .addon-more { opacity: 1; visibility: visible; }
+    @media (hover: hover) { .addon-card:not(.no-hover):hover { z-index: 5; } .addon-card:not(.no-hover):hover .addon-more { opacity: 1; visibility: visible; } }
+    .addon-btn:focus-visible { outline: 2px solid var(--brand-purple) !important; outline-offset: 2px !important; }
     @media (prefers-reduced-motion: reduce)""")
 
-# 5. Template: badge row with a Details button, the details panel, and the footer above it
+# 5. Template
 once("""                    <span class="becs-pill {{ a.badgeClass }}" style="align-self: flex-start;">{{ a.badge }}</span>""",
 """                    <div class="addon-top" style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
                       <span class="becs-pill {{ a.badgeClass }}">{{ a.badge }}</span>
-                      <button type="button" onClick="{{ a.toggleDetails }}" aria-expanded="{{ a.expanded }}" aria-label="{{ a.detailsAria }}" style="all: unset; cursor: pointer; font-size: 0.75rem; font-weight: 500; color: var(--brand-purple); border-bottom: 1px solid currentColor;">{{ a.detailsLabel }}</button>
+                      <button type="button" class="addon-btn" onClick="{{ a.toggleDetails }}" aria-controls="{{ a.panelId }}" aria-expanded="{{ a.expanded }}" aria-label="{{ a.detailsAria }}" style="all: unset; cursor: pointer; font-size: 0.75rem; font-weight: 500; color: var(--brand-purple); border-bottom: 1px solid currentColor;">{{ a.detailsLabel }}</button>
                     </div>""")
 once("""                    <p style="margin: 0; font-size: 0.875rem; color: var(--muted-foreground); flex: 1; text-wrap: pretty;">{{ a.d }}</p>
                     <div style="margin-top: 0.5rem; display: flex;""",
 """                    <p style="margin: 0; font-size: 0.875rem; color: var(--muted-foreground); flex: 1; text-wrap: pretty;">{{ a.d }}</p>
-                    <div class="addon-more" role="note" aria-label="{{ a.name }} details">
+                    <div class="addon-more" id="{{ a.panelId }}" role="region" aria-label="{{ a.name }} details">
                       <p class="eyebrow" style="margin: 0; font-size: 0.6875rem; color: var(--brand-purple);">What you get</p>
                       <ul style="margin: 0.375rem 0 0; padding-left: 1.1rem; font-size: 0.8125rem; line-height: 1.45;">
                         <sc-for list="{{ a.inc }}" as="x" hint-placeholder-count="3"><li>{{ x.t }}</li></sc-for>
@@ -82,10 +88,17 @@ once("""                    <p style="margin: 0; font-size: 0.875rem; color: var
                       <p style="margin: 0.25rem 0 0; font-size: 0.8125rem;">{{ a.stage }}</p>
                       <p class="eyebrow" style="margin: 0.75rem 0 0; font-size: 0.6875rem; color: var(--brand-purple);">Ready when</p>
                       <p style="margin: 0.25rem 0 0; font-size: 0.8125rem;">{{ a.ready }}</p>
+                      <div style="margin-top: auto; padding-top: 1rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem;">
+                        <p style="margin: 0; font-family: var(--font-display); font-size: 1.5rem; line-height: 1; color: var(--brand-purple);">{{ a.priceTxt }} <span style="font-family: var(--font-body); font-size: 0.8125rem; color: var(--muted-foreground);">{{ a.unit }}</span></p>
+                        <button type="button" class="addon-btn" onClick="{{ a.toggle }}" style="all: unset; cursor: pointer; font-size: 0.8125rem; font-weight: 500; padding: 0.4rem 0.75rem; border-radius: var(--radius-md); border: 1px solid var(--brand-purple); background: {{ a.btnBg }}; color: {{ a.btnColor }};">{{ a.btnLabel }}</button>
+                      </div>
                     </div>
-                    <div class="addon-foot" style="margin-top: 0.5rem; display: flex;""")
+                    <div class="addon-foot" aria-hidden="{{ a.footHidden }}" style="margin-top: 0.5rem; display: flex;""")
+# the card's own Add button: out of Tab order while the panel covers it
+once("""<button type="button" onClick="{{ a.toggle }}" style="all: unset; cursor: pointer; font-size: 0.8125rem; font-weight: 500; padding: 0.4rem 0.75rem; border-radius: var(--radius-md); border: 1px solid var(--brand-purple); background: {{ a.btnBg }}; color: {{ a.btnColor }}; transition""",
+     """<button type="button" class="addon-btn" tabindex="{{ a.footTab }}" onClick="{{ a.toggle }}" style="all: unset; cursor: pointer; font-size: 0.8125rem; font-weight: 500; padding: 0.4rem 0.75rem; border-radius: var(--radius-md); border: 1px solid var(--brand-purple); background: {{ a.btnBg }}; color: {{ a.btnColor }}; transition""")
 once("""<article class="becs-card" style="padding: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; border: 1px solid {{ a.cardBorder }};""",
-     """<article class="becs-card addon-card {{ a.openClass }}" style="padding: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; border: 1px solid {{ a.cardBorder }};""")
+     """<article class="becs-card addon-card {{ a.openClass }}" onMouseLeave="{{ a.leaveCard }}" style="padding: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; border: 1px solid {{ a.cardBorder }};""")
 
 # 6. Honest-claims note
 once("""Prices are starting points. Monthly items are billed alongside a SUCCEED partnership.</p>""",
