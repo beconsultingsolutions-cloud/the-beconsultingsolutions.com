@@ -2098,7 +2098,7 @@ class Component extends DCLogic {
         }; }) };
     }).filter(gr => filt === 'all' || gr.step === filt);
     const addonFilters = [['all','All'],['EVOLVE','Evolve · one-time'],['SUCCEED','Succeed · monthly'],['PROJECT','Sessions & projects']].map(([k, l]) => ({
-      label: l, on: filt === k ? 'true' : 'false', go: () => this.setState({ addonFilter: k }),
+      label: l, on: filt === k ? 'true' : 'false', go: () => this.setState({ addonFilter: k, openAddon: null, openBy: null, noHover: null }),
       bg: filt === k ? 'var(--brand-purple)' : 'var(--card)', color: filt === k ? '#fff' : 'var(--foreground)', border: filt === k ? 'var(--brand-purple)' : 'var(--border)'
     }));
 

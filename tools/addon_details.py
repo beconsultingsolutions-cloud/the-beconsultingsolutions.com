@@ -113,6 +113,9 @@ once("""<button type="button" onClick="{{ a.toggle }}" style="all: unset; cursor
 once("""<article class="becs-card" style="padding: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; border: 1px solid {{ a.cardBorder }};""",
      """<article class="becs-card addon-card {{ a.openClass }}" onMouseEnter="{{ a.enterCard }}" onMouseLeave="{{ a.leaveCard }}" onBlur="{{ a.blurCard }}" style="padding: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; border: 1px solid {{ a.cardBorder }};""")
 
+# Changing the filter closes any open panel (its card may no longer be shown, which would otherwise block hover).
+once("""go: () => this.setState({ addonFilter: k }),""", """go: () => this.setState({ addonFilter: k, openAddon: null, openBy: null, noHover: null }),""")
+
 # 6. Honest-claims note
 once("""Prices are starting points. Monthly items are billed alongside a SUCCEED partnership.</p>""",
      """Prices are starting points. Monthly items are billed alongside a SUCCEED partnership. "Best fit" is a guide to when each add-on tends to help most, not a promise of results.</p>""")
