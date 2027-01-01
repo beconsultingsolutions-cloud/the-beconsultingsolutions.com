@@ -971,7 +971,7 @@
                 </fieldset>
             <label style="display: grid; grid-template-columns: 1.125rem minmax(0, 1fr); gap: 0.625rem; align-items: start; font-size: 0.875rem; cursor: pointer;">
               <input type="checkbox" checked="{{ form.consent }}" onChange="{{ toggleConsent }}" style="margin: 0.2rem 0 0; accent-color: var(--brand-purple);">
-              <span>I accept the <a href="/agreement" onClick="{{ goTermsLink }}">Terms &amp; Conditions and Privacy Notice</a>. *</span>
+              <span>I accept the <a href="/agreement" onClick="{{ goTermsLink }}">Terms &amp; Conditions</a> and <a href="/privacy">Privacy Notice</a>. *</span>
             </label>
             <sc-if value="{{ errs.consent }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 0.8125rem; color: var(--destructive);">{{ errs.consent }}</span></sc-if>
             <sc-if value="{{ isError }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; font-size: 0.875rem; color: var(--destructive);">That didn't go through. Try again, or email beconsultingsolutions@gmail.com.</p></sc-if>
@@ -1248,7 +1248,7 @@
               </sc-if>
               <label style="display: grid; grid-template-columns: 1.125rem minmax(0, 1fr); gap: 0.625rem; align-items: start; font-size: 0.875rem; cursor: pointer;">
                 <input type="checkbox" checked="{{ form.consent }}" onChange="{{ toggleConsent }}" style="margin: 0.2rem 0 0; accent-color: var(--brand-purple);">
-                <span>I agree to be contacted about my inquiry and accept the <a href="#terms" onClick="{{ goTermsLink }}">Terms &amp; Conditions and Privacy Notice</a>. *</span>
+                <span>I agree to be contacted about my inquiry and accept the <a href="#terms" onClick="{{ goTermsLink }}">Terms &amp; Conditions</a> and <a href="/privacy">Privacy Notice</a>. *</span>
               </label>
               <sc-if value="{{ errs.consent }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 0.8125rem; color: var(--destructive);">{{ errs.consent }}</span></sc-if>
               <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 1rem;">
@@ -1738,7 +1738,7 @@ class Component extends DCLogic {
     const st = this.state, s = st.sig, draft = !this.props.agreementLive, doc = this.AG[st.agTab];
     const setS = k => e => { const v = e.target.value; this.setState(p => ({ sig: { ...p.sig, [k]: v }, agErr: '' })); };
     const tabs = [['termsProducts', 'Terms · Products'], ['termsServices', 'Terms · Services'], ['privacy', 'Privacy Notice'], ['agreement', 'Client Services Agreement']].map(([k, l]) => { const on = st.agTab === k;
-      return { label: l, on: on ? 'true' : 'false', go: () => this.setState({ agTab: k }), bg: on ? 'var(--brand-purple)' : 'var(--card)', color: on ? '#fff' : 'var(--foreground)', border: on ? 'var(--brand-purple)' : 'var(--border)' }; });
+      return { label: l, on: on ? 'true' : 'false', go: () => k === 'privacy' ? location.assign('/privacy') : this.setState({ agTab: k }), bg: on ? 'var(--brand-purple)' : 'var(--card)', color: on ? '#fff' : 'var(--foreground)', border: on ? 'var(--brand-purple)' : 'var(--border)' }; });
     const checks = ['I have read and agree to the Terms & Conditions (Products and Services) and Privacy Notice.', 'I have read and agree to the Client Services Agreement.', 'I consent to sign electronically, and I understand my typed name is my legal signature.']
       .map((t, i) => ({ t, on: s['c' + i], toggle: () => this.setState(p => ({ sig: { ...p.sig, ['c' + i]: !p.sig['c' + i] }, agErr: '' })) }));
     return {
@@ -1816,7 +1816,7 @@ class Component extends DCLogic {
       sections:[['Products covered','Digital templates, toolkits and portals sold on this site'],['Orders & payment','Pricing, taxes, payment methods and order confirmation'],['Delivery & access','How and when products are delivered or unlocked'],['Refunds','Refund policy for digital products'],['License & permitted use','Personal or business use; no resale or redistribution'],['Limitation of liability','Products provided as-is; liability caps'],['Governing law','State of Illinois; venue and dispute resolution']] },
     termsServices: { title:'Terms & Conditions · Services', version:'Version 0.1 · Draft placeholder', intro:'These terms govern use of thebeconsultingsolution.com and any consulting services purchased from The B.E. Consulting Solutions.',
       sections:[['Acceptance of terms','How using the site or purchasing services forms agreement'],['Services','Description of services and the P.E.S. engagement model'],['Compliance Readiness Standard','Green or Yellow status required before build; BECS verifies document existence only and gives no legal, tax or licensing advice'],['Payments & refunds','Invoicing, payment timing, refund and cancellation policy'],['Intellectual property','Ownership of deliverables, frameworks and site content'],['Limitation of liability','Liability caps and disclaimers'],['Governing law','State of Illinois; venue and dispute resolution'],['Changes to these terms','How updates are published and take effect']] },
-    privacy: { title:'Privacy Notice', version:'Version 0.1 · Draft placeholder', intro:'How we collect, use and protect the information you share through this site and during an engagement.',
+    privacy: { title:'Privacy Notice', version:'January 1, 2027 · thebeconsultingsolution.com/privacy', intro:'How we collect, use and protect the information you share through this site and during an engagement.',
       sections:[['Information we collect','Contact form details, signatures, technical data such as IP address'],['How we use it','Replying to inquiries, delivering services, invoicing'],['Sharing','Service providers only (email delivery, hosting); never sold'],['Retention','How long records and signatures are kept'],['Your rights','Access, correction and deletion requests'],['Contact','beconsultingsolutions@gmail.com · 224.306.7126']] },
     agreement: { title:'Client Services Agreement', version:'Version 0.1 · Draft placeholder', intro:'The agreement every client signs before an engagement begins. Scope and investment for your tier are set out in your Partnership Investment Packet (P.I.P.).',
       sections:[['Parties','The B.E. Consulting Solutions and the client named in the signature block'],['Scope of work','Engagement tier and deliverables, by reference to the P.I.P. / SOW'],['Fees & payment schedule','Investment, deposit, installments and late fees'],['Client responsibilities','Access, timely feedback and decision-making'],['Confidentiality','Mutual non-disclosure of business information'],['Ownership of deliverables','Transfer of rights on final payment; BECS retains frameworks'],['Term & termination','Engagement length, notice period and early termination'],['Warranties & liability','Service standard, disclaimers and liability cap'],['Electronic signatures','Consent to sign electronically under the E-SIGN Act and Illinois law'],['Entire agreement','This agreement, the P.I.P. and any SOW form the full agreement']] }
@@ -2145,8 +2145,8 @@ class Component extends DCLogic {
       goCompLink: e => { e.preventDefault(); this.go('compliance'); },
       goReality: () => this.go('reality'),
       isCompliance: page === 'compliance',
-      footLegal: [['Compliance Standard','/compliance-standard','compliance'],['Terms (Products)','/agreement','termsProducts'],['Terms (Services)','/agreement','termsServices'],['Privacy','/agreement','privacy'],['Client agreement','/agreement','agreement']]
-        .map(([label, href, k], i) => ({ label, href, sep: i > 0, go: e => { e.preventDefault(); k === 'compliance' ? this.go('compliance') : this.go('agreement', { agTab: k }); } })),
+      footLegal: [['Compliance Standard','/compliance-standard','compliance'],['Terms (Products)','/agreement','termsProducts'],['Terms (Services)','/agreement','termsServices'],['Privacy','/privacy','privacy'],['Client agreement','/agreement','agreement']]
+        .map(([label, href, k], i) => ({ label, href, sep: i > 0, go: e => { if (k === 'privacy') return; e.preventDefault(); k === 'compliance' ? this.go('compliance') : this.go('agreement', { agTab: k }); } })),
       compItems: this.COMP.items.map(([t, d], i) => ({ n: String(i + 1).padStart(2, '0'), t, d, delay: String((i % 4) * 80) })),
       compStatus: this.COMP.status.map(([label, c, t, d], i) => ({ label, c, t, d, delay: String(i * 110) })),
       compWhere: this.COMP.where.map(([phase, c, t, d], i) => ({ phase, c: ['var(--brand-purple)', 'var(--brand-navy)', 'var(--brand-navy)'][i], t, d, delay: String(i * 100) })),
